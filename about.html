@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>À Propos - Juicy-Goodies</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #5a3a22;
+            --secondary-color: #f3d9b1;
+            --accent-color: #ff6b35;
+            --success-color: #2d5016;
+            --light-bg: #fefefe;
+            --dark-bg: #2c2c2c;
+            --shadow: 0 8px 32px rgba(0,0,0,0.1);
+            --shadow-hover: 0 12px 40px rgba(0,0,0,0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #fefefe 0%, #f8f9fa 100%);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-bg);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #4a2f1a 100%);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary-color) !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            transition: var(--transition);
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+            color: white !important;
+        }
+
+        .navbar-brand span {
+            color: var(--accent-color);
+        }
+
+        .hero-about {
+            background: linear-gradient(135deg, rgba(90, 58, 34, 0.9) 0%, rgba(243, 217, 177, 0.9) 100%),
+                        url('images/arriere-plan.jpeg') no-repeat center center;
+            background-size: cover;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 1;
+        }
+
+        .hero-about-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .story-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .story-card {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #f7e8c6 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+            border: none;
+        }
+
+        .values-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .team-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #e55a2b 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark px-3">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="aicha.html">
+           🍔  Juicy<span>Goodies</span>
+        </a>
+
+        <div class="dropdown ms-auto">
+            <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                ☰ Menu
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="aicha.html">🏠 Accueil</a></li>
+                <li><a class="dropdown-item" href="about.html">📖 À Propos</a></li>
+                <li><a class="dropdown-item" href="contact.html">📞 Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO ABOUT ===== -->
+<section class="hero-about">
+    <div class="hero-about-content">
+        <h1 class="display-4 fw-bold mb-3">À Propos de Juicy-Goodies</h1>
+        <p class="lead">Notre histoire, nos valeurs, notre passion pour les jus naturels</p>
+    </div>
+</section>
+
+<!-- ===== NOTRE HISTOIRE ===== -->
+<section class="story-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="story-card fade-in">
+                    <h2 class="text-center mb-4" style="color: var(--primary-color);">Notre Histoire</h2>
+                    <p class="lead mb-4">
+                        Juicy-Goodies est née d'une passion pour les saveurs naturelles et d'un désir de proposer des boissons
+                        saines et délicieuses à Dakar et ses environs.
+                    </p>
+                    <p>
+                        Tout a commencé en 2023 lorsque notre fondateur, passionné de nutrition et de bien-être, a décidé
+                        de créer une alternative saine aux boissons industrielles. Après des mois de recherche et de
+                        développement, nous avons ouvert notre première boutique avec une gamme de jus frais pressés
+                        à froid et de smoothies préparés avec des ingrédients locaux de qualité supérieure.
+                    </p>
+                    <p>
+                        Aujourd'hui, Juicy-Goodies est devenue une référence à Dakar pour les amateurs de boissons
+                        naturelles, proposant une variété de jus, smoothies et milkshakes préparés avec amour et
+                        exclusivement avec des produits frais et locaux.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== NOS VALEURS ===== -->
+<section class="values-section">
+    <div class="container">
+        <h2 class="text-center mb-5" style="color: var(--primary-color);">Nos Valeurs</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="value-card fade-in">
+                    <div class="value-icon">🌱</div>
+                    <h4>Naturel</h4>
+                    <p>Nous utilisons uniquement des ingrédients naturels et frais, sans additifs ni conservateurs.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="value-card fade-in">
+                    <div class="value-icon">❤️</div>
+                    <h4>Qualité</h4>
+                    <p>Chaque boisson est préparée avec soin et passion pour garantir une qualité exceptionnelle.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="value-card fade-in">
+                    <div class="value-icon">🌍</div>
+                    <h4>Local</h4>
+                    <p>Nous privilégions les produits locaux et travaillons avec les agriculteurs de la région.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== NOTRE ÉQUIPE ===== -->
+<section class="team-section">
+    <div class="container">
+        <h2 class="text-center mb-5" style="color: var(--primary-color);">Notre Équipe</h2>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+                <div class="team-member fade-in">
+                    <img src="images/a.jpeg" alt="Notre équipe" class="img-fluid">
+                    <div class="team-info">
+                        <h5>Fondateur & Barista</h5>
+                        <p class="text-muted">Passionné de jus frais et de nutrition</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="team-member fade-in">
+                    <img src="images/b.jpeg" alt="Notre équipe" class="img-fluid">
+                    <div class="team-info">
+                        <h5>Chef Préparateur</h5>
+                        <p class="text-muted">Expert en smoothies et cocktails naturels</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="team-member fade-in">
+                    <img src="images/c.jpeg" alt="Notre équipe" class="img-fluid">
+                    <div class="team-info">
+                        <h5>Service Client</h5>
+                        <p class="text-muted">Toujours souriant et à votre écoute</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA SECTION ===== -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-color) 0%, #4a2f1a 100%); color: white;">
+    <div class="container text-center">
+        <h3 class="mb-3">Prêt à découvrir nos délices ?</h3>
+        <p class="lead mb-4">Venez nous rendre visite ou commandez en ligne !</p>
+        <a href="aicha.html" class="btn btn-primary btn-lg">Voir le Menu</a>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer bg-dark text-white pt-4 pb-4">
+    <div class="container">
+        <div class="row">
+            <!-- Contact & réseaux -->
+            <div class="col-md-4 mb-3">
+                <h5>Contact</h5>
+                <p>📞 +221 78 287 58 37</p>
+                <p>📧 contact@juicygoodies.sn</p>
+                <p>📍 Dakar, Sénégal</p>
+                <div class="d-flex gap-2 mt-2">
+                    <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Horaires -->
+            <div class="col-md-4 mb-3">
+                <h5>Horaires d'Ouverture</h5>
+                <p>Lundi - Vendredi: 8h - 18h</p>
+                <p>Samedi: 9h - 16h</p>
+                <p>Dimanche: Fermé</p>
+            </div>
+
+            <!-- Liens rapides -->
+            <div class="col-md-4 mb-3">
+                <h5>Liens Rapides</h5>
+                <ul class="list-unstyled">
+                    <li><a href="aicha.html" class="text-white text-decoration-none">Accueil</a></li>
+                    <li><a href="about.html" class="text-white text-decoration-none">À Propos</a></li>
+                    <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="bg-light">
+        <p class="text-center mb-0">&copy; 2025 Juicy-Goodies. Tous droits réservés.</p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
